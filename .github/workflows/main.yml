@@ -1,0 +1,29 @@
+name: Execution des Scripts Bash
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  run-scripts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code du dépôt
+        uses: actions/checkout@v4
+
+      - name: Rendre les scripts exécutables
+        run: chmod +x *.sh
+
+      - name: Test du script Langues
+        run: bash langues.sh
+
+      - name: Test du script Age (Simulation 25 ans)
+        # On envoie "25" au script pour simuler l'entrée utilisateur
+        run: echo "25" | bash age.sh
+
+      - name: Test du script Nombre (Simulation boucle)
+        # On envoie "10" puis "25" pour tester la boucle while
+        run: printf "10\n25\n" | bash nombre.sh
